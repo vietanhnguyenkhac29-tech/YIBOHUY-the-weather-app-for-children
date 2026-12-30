@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87d8ff"/>
+      <stop offset="100%" stop-color="#eaf7ff"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="40" y1="30" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe66d"/>
+      <stop offset="100%" stop-color="#ffaa33"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#sky)"/>
+  <circle cx="118" cy="74" r="34" fill="url(#sun)"/>
+  <g stroke="#ffca3a" stroke-width="7" stroke-linecap="round">
+    <line x1="118" y1="22" x2="118" y2="31"/>
+    <line x1="169" y1="74" x2="160" y2="74"/>
+    <line x1="154" y1="38" x2="147" y2="45"/>
+    <line x1="82" y1="38" x2="89" y2="45"/>
+  </g>
+  <path d="M54 138h78c15 0 27-11 27-25s-11-25-26-25c-4-16-19-28-37-28-19 0-34 13-37 31-14 2-25 13-25 27 0 11 9 20 20 20z" fill="#ffffff"/>
+  <path d="M54 138h78c15 0 27-11 27-25s-11-25-26-25c-4-16-19-28-37-28-19 0-34 13-37 31-14 2-25 13-25 27 0 11 9 20 20 20z" stroke="#bce6ff" stroke-width="4"/>
+  <!-- Cute smile -->
+  <circle cx="80" cy="111" r="4" fill="#2b5876"/>
+  <circle cx="108" cy="111" r="4" fill="#2b5876"/>
+  <path d="M85 120c4 5 14 5 18 0" stroke="#2b5876" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="71" cy="117" r="4" fill="#ff9fb2" opacity="0.7"/>
+  <circle cx="117" cy="117" r="4" fill="#ff9fb2" opacity="0.7"/>
+</svg>
