@@ -2,11 +2,11 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Yibohuy ☀️ Dự Báo Thời Tiết</title>
+  <title>Yibohuy — Dự Báo Thời Tiết Chính Xác</title>
 
   <!-- ===== PWA ===== -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#FFD93D" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3B82F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Yibohuy" />
@@ -14,85 +14,135 @@
   <meta name="application-name" content="Yibohuy" />
 
   <!-- ===== SEO / Social ===== -->
-  <meta name="description" content="Dự báo thời tiết vui nhộn dành cho các bạn nhỏ — miễn phí, chính xác!" />
+  <meta name="description" content="Yibohuy — Dự báo thời tiết theo thời gian đo thực tế từ Open-Meteo và kiến thức khí tượng trực quan, thân thiện." />
   <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Yibohuy — Dự Báo Thời Tiết" />
+  <meta property="og:description" content="Xem thời tiết hiện tại, dự báo từng giờ và 5 ngày theo đúng múi giờ địa phương." />
+  <meta property="og:type" content="website" />
 
   <!-- ===== Safe area for iPhone notch / Dynamic Island ===== -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
-  <div class="pwa-banner" id="pwa-banner" style="display:none" aria-hidden="true">
-    <button class="pwa-install-btn" id="pwa-install-btn">Cài ngay</button>
-    <button class="pwa-banner-close" id="pwa-banner-close" aria-label="Đóng">✕</button>
-  </div>
- 
+
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar">
-    <div class="nav-logo">
-      <span class="logo-sun">☀️</span>
-      <span class="logo-text">Yibohuy</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#" class="nav-link active" data-page="home">🏠 Trang Chủ</a></li>
-      <li><a href="#" class="nav-link" data-page="learn">📚 Học Thời Tiết</a></li>
-      <li><a href="#" class="nav-link" data-page="search">🔍 Tìm Kiếm</a></li>
-    </ul>
-    <div class="nav-hamburger" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
-    <button class="nav-install-btn" id="pwa-install-btn" style="display:none" title="Cài app về máy">
-      📲 Cài App
-    </button>
-  </nav>
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Điều hướng chính">
+      <a href="#home" class="nav-logo" data-page="home" aria-label="Về Trang Chủ Yibohuy">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="7" fill="url(#navSunGrad)" />
+            <g stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round">
+              <line x1="16" y1="3" x2="16" y2="6" />
+              <line x1="16" y1="26" x2="16" y2="29" />
+              <line x1="3" y1="16" x2="6" y2="16" />
+              <line x1="26" y1="16" x2="29" y2="16" />
+              <line x1="6.8" y1="6.8" x2="9" y2="9" />
+              <line x1="23" y1="23" x2="25.2" y2="25.2" />
+              <line x1="25.2" y1="6.8" x2="23" y2="9" />
+              <line x1="9" y1="23" x2="6.8" y2="25.2" />
+            </g>
+            <defs>
+              <linearGradient id="navSunGrad" x1="9" y1="9" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047" />
+                <stop offset="1" stop-color="#F97316" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Yibohuy</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active" data-page="home">Trang Chủ</a></li>
+        <li><a href="#learn" class="nav-link" data-page="learn">Học Thời Tiết</a></li>
+        <li><a href="#search" class="nav-link" data-page="search">Tìm Kiếm</a></li>
+      </ul>
+
+      <button class="nav-install-btn" id="pwa-install-btn" type="button" style="display:none" title="Cài ứng dụng về máy">
+        Cài App
+      </button>
+    </nav>
+  </header>
 
   <!-- ===== PAGES ===== -->
   <main>
 
     <!-- ===== HOME PAGE ===== -->
-    <section class="page active" id="page-home">
+    <section class="page active" id="page-home" aria-labelledby="hero-heading">
 
       <!-- Hero -->
       <div class="hero">
-        <div class="hero-clouds">
-          <div class="cloud cloud-1">☁️</div>
-          <div class="cloud cloud-2">⛅</div>
-          <div class="cloud cloud-3">☁️</div>
+        <div class="hero-sky-decor" aria-hidden="true">
+          <div class="sky-cloud sky-cloud-a"></div>
+          <div class="sky-cloud sky-cloud-b"></div>
+          <div class="sky-glow"></div>
         </div>
-        <div class="hero-content">
-          <h1 class="hero-title">Chào mừng đến<br><span>Yibohuy!</span></h1>
-          <p class="hero-sub">Khám phá thời tiết mỗi ngày cùng mình nào! 🌈</p>
-          <button class="btn-hero" id="btn-search-hero">Xem thời tiết ngay ⚡</button>
-        </div>
-        <div class="hero-mascot">
-          <div class="mascot-sun" id="mascot">
-            <div class="sun-face">
-              <div class="sun-eyes">
-                <div class="eye"></div>
-                <div class="eye"></div>
-              </div>
-              <div class="sun-mouth">😊</div>
+
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="hero-badge">Dữ liệu khí tượng Open-Meteo</span>
+            <h1 class="hero-title" id="hero-heading">Chào mừng đến<br><span>Yibohuy!</span></h1>
+            <p class="hero-sub">Theo dõi thời tiết theo thời gian đo thực tế và khám phá kiến thức khí tượng mỗi ngày.</p>
+            <div class="hero-actions">
+              <button class="btn-hero" id="btn-search-hero" type="button">Tra cứu thành phố →</button>
+              <button class="btn-hero-secondary" id="btn-learn-hero" type="button">Học thời tiết</button>
             </div>
-            <div class="sun-rays">
-              <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-              <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-              <div class="ray"></div><div class="ray"></div>
-            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <svg class="sun-emblem" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7" />
+                  <stop offset="60%" stop-color="#FDE047" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#FDE047" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sunCore" x1="65" y1="60" x2="155" y2="160" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEF08A" />
+                  <stop offset="50%" stop-color="#FACC15" />
+                  <stop offset="100%" stop-color="#FB923C" />
+                </linearGradient>
+                <linearGradient id="cloudGrad" x1="60" y1="125" x2="185" y2="178" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#E0F2FE" />
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="105" r="98" fill="url(#sunHalo)" />
+              <g class="sun-rays-group" stroke="#FBBF24" stroke-width="10" stroke-linecap="round">
+                <line x1="110" y1="22" x2="110" y2="40" />
+                <line x1="110" y1="170" x2="110" y2="188" />
+                <line x1="27" y1="105" x2="45" y2="105" />
+                <line x1="175" y1="105" x2="193" y2="105" />
+                <line x1="51" y1="46" x2="64" y2="59" />
+                <line x1="156" y1="151" x2="169" y2="164" />
+                <line x1="169" y1="46" x2="156" y2="59" />
+                <line x1="64" y1="151" x2="51" y2="164" />
+              </g>
+              <circle cx="110" cy="105" r="52" fill="url(#sunCore)" />
+              <path d="M78 168h88c17 0 30-12 30-27 0-14-11-26-26-27-5-17-20-29-39-29-18 0-34 11-39 28-14 2-26 13-26 28 0 15 12 27 28 27h-16z" fill="url(#cloudGrad)" opacity="0.96" />
+            </svg>
           </div>
         </div>
       </div>
 
       <!-- Current Weather Card (auto loads Hanoi) -->
       <div class="section-container">
-        <h2 class="section-title">⛅ Thời Tiết Hôm Nay</h2>
+        <div class="section-head">
+          <h2 class="section-title">⛅ Thời Tiết Hôm Nay</h2>
+          <button class="btn-refresh" id="btn-refresh-home" type="button" title="Tải lại số liệu mới nhất">↻ Làm mới</button>
+        </div>
         <div class="current-weather-card" id="home-weather-card">
           <div class="loading-anim">
-            <div class="loader-emoji">🌤️</div>
-            <p>Đang tải thời tiết...</p>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Đang tải số liệu thời tiết Hà Nội...</p>
           </div>
         </div>
       </div>
@@ -101,27 +151,30 @@
       <div class="section-container">
         <h2 class="section-title">📅 Dự Báo 5 Ngày Tới</h2>
         <div class="forecast-row" id="home-forecast"></div>
+        <p class="forecast-note" id="home-forecast-note" hidden>
+          Lưu ý: Biểu tượng ở dự báo ngày thể hiện trạng thái thời tiết nổi bật nhất trong cả 24 giờ, nên có thể khác với trạng thái hiện tại ở thời điểm đo.
+        </p>
       </div>
 
       <!-- Fun Facts -->
       <div class="section-container">
         <h2 class="section-title">💡 Bạn Có Biết?</h2>
         <div class="facts-grid">
-          <div class="fact-card" style="--clr:#FFD93D">
-            <div class="fact-icon">⚡</div>
-            <p>Sét có thể nóng hơn bề mặt mặt trời 5 lần!</p>
+          <div class="fact-card" style="--clr:#F59E0B">
+            <div class="fact-icon" aria-hidden="true">⚡</div>
+            <p>Tia sét có thể đạt nhiệt độ khoảng 30.000°C — nóng gấp ~5 lần bề mặt Mặt Trời!</p>
           </div>
-          <div class="fact-card" style="--clr:#6BCB77">
-            <div class="fact-icon">🌧️</div>
-            <p>Mỗi đám mây có thể chứa hàng tấn nước!</p>
+          <div class="fact-card" style="--clr:#22C55E">
+            <div class="fact-icon" aria-hidden="true">🌧️</div>
+            <p>Một đám mây tích trung bình có thể chứa tới khoảng 500 tấn nước ở dạng giọt siêu nhỏ.</p>
           </div>
-          <div class="fact-card" style="--clr:#4D96FF">
-            <div class="fact-icon">🌈</div>
-            <p>Cầu vồng thực ra là một vòng tròn đầy đủ!</p>
+          <div class="fact-card" style="--clr:#3B82F6">
+            <div class="fact-icon" aria-hidden="true">🌈</div>
+            <p>Cầu vồng thực ra là một vòng tròn đầy đủ; từ mặt đất ta thường chỉ thấy nửa vòng trên.</p>
           </div>
-          <div class="fact-card" style="--clr:#FF6B6B">
-            <div class="fact-icon">❄️</div>
-            <p>Không có hai bông tuyết nào giống nhau hoàn toàn!</p>
+          <div class="fact-card" style="--clr:#EF4444">
+            <div class="fact-icon" aria-hidden="true">❄️</div>
+            <p>Không có hai bông tuyết nào giống nhau hoàn toàn vì mỗi tinh thể lớn lên theo điều kiện khác nhau!</p>
           </div>
         </div>
       </div>
@@ -129,65 +182,65 @@
     </section>
 
     <!-- ===== LEARN PAGE ===== -->
-    <section class="page" id="page-learn">
+    <section class="page" id="page-learn" aria-labelledby="learn-heading">
 
       <div class="learn-hero">
-        <h1>📚 Học Về Thời Tiết</h1>
-        <p>Cùng khám phá thế giới thời tiết kỳ diệu nhé! 🌍</p>
+        <h1 id="learn-heading">📚 Học Thời Tiết</h1>
+        <p>Khám phá các hiện tượng khí tượng quanh ta một cách dễ hiểu và chính xác.</p>
       </div>
 
       <!-- Weather Types -->
       <div class="section-container">
         <h2 class="section-title">🌤️ Các Loại Thời Tiết</h2>
         <div class="learn-cards-grid">
-          <div class="learn-card" onclick="openModal('sunny')">
-            <div class="learn-card-icon">☀️</div>
+          <button type="button" class="learn-card" onclick="openModal('sunny')">
+            <span class="learn-card-icon" aria-hidden="true">☀️</span>
             <h3>Trời Nắng</h3>
             <p>Ngày đẹp để vui chơi!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('cloudy')">
-            <div class="learn-card-icon">☁️</div>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('cloudy')">
+            <span class="learn-card-icon" aria-hidden="true">☁️</span>
             <h3>Có Mây</h3>
             <p>Mây như bông bồng bềnh!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('rainy')">
-            <div class="learn-card-icon">🌧️</div>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('rainy')">
+            <span class="learn-card-icon" aria-hidden="true">🌧️</span>
             <h3>Trời Mưa</h3>
             <p>Mưa tưới cây xanh tươi!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('thunder')">
-            <div class="learn-card-icon">⛈️</div>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('thunder')">
+            <span class="learn-card-icon" aria-hidden="true">⛈️</span>
             <h3>Dông Bão</h3>
             <p>Sấm sét rất mạnh!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('snow')">
-            <div class="learn-card-icon">❄️</div>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('snow')">
+            <span class="learn-card-icon" aria-hidden="true">❄️</span>
             <h3>Tuyết Rơi</h3>
-            <p>Tuyết trắng như bông!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('rainbow')">
-            <div class="learn-card-icon">🌈</div>
+            <p>Tinh thể băng trắng xóa!</p>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('rainbow')">
+            <span class="learn-card-icon" aria-hidden="true">🌈</span>
             <h3>Cầu Vồng</h3>
             <p>7 màu sắc lung linh!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('wind')">
-            <div class="learn-card-icon">💨</div>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('wind')">
+            <span class="learn-card-icon" aria-hidden="true">💨</span>
             <h3>Gió Thổi</h3>
-            <p>Gió mang hơi mát!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
-          <div class="learn-card" onclick="openModal('fog')">
-            <div class="learn-card-icon">🌫️</div>
+            <p>Không khí đang chuyển động!</p>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
+          <button type="button" class="learn-card" onclick="openModal('fog')">
+            <span class="learn-card-icon" aria-hidden="true">🌫️</span>
             <h3>Sương Mù</h3>
-            <p>Sương như tấm màn mỏng!</p>
-            <span class="learn-tap">Nhấn để học thêm →</span>
-          </div>
+            <p>Đám mây nằm sát mặt đất!</p>
+            <span class="learn-tap">Xem chi tiết →</span>
+          </button>
         </div>
       </div>
 
@@ -195,29 +248,36 @@
       <div class="section-container">
         <h2 class="section-title">💧 Vòng Tuần Hoàn Nước</h2>
         <div class="water-cycle-card">
-          <div class="cycle-steps">
-            <div class="cycle-step">
-              <div class="step-icon">☀️</div>
-              <div class="step-arrow">→</div>
-              <p>1. Bay Hơi</p>
-            </div>
-            <div class="cycle-step">
-              <div class="step-icon">☁️</div>
-              <div class="step-arrow">→</div>
-              <p>2. Ngưng Tụ</p>
-            </div>
-            <div class="cycle-step">
-              <div class="step-icon">🌧️</div>
-              <div class="step-arrow">→</div>
-              <p>3. Mưa Rơi</p>
-            </div>
-            <div class="cycle-step">
-              <div class="step-icon">🌊</div>
-              <div class="step-arrow">↩️</div>
-              <p>4. Tích Trữ</p>
-            </div>
-          </div>
-          <p class="cycle-desc">Nước bốc hơi lên trời, tạo thành mây, rồi mưa xuống, và lại bắt đầu lại! 🔄</p>
+          <ol class="cycle-steps">
+            <li class="cycle-step">
+              <span class="step-num">1</span>
+              <div class="step-icon" aria-hidden="true">☀️</div>
+              <strong>Bay Hơi</strong>
+              <span class="step-sub">Nước bốc lên thành hơi</span>
+            </li>
+            <li class="cycle-arrow" aria-hidden="true">→</li>
+            <li class="cycle-step">
+              <span class="step-num">2</span>
+              <div class="step-icon" aria-hidden="true">☁️</div>
+              <strong>Ngưng Tụ</strong>
+              <span class="step-sub">Hơi nước tạo thành mây</span>
+            </li>
+            <li class="cycle-arrow" aria-hidden="true">→</li>
+            <li class="cycle-step">
+              <span class="step-num">3</span>
+              <div class="step-icon" aria-hidden="true">🌧️</div>
+              <strong>Mưa Rơi</strong>
+              <span class="step-sub">Giọt nước nặng rơi xuống</span>
+            </li>
+            <li class="cycle-arrow" aria-hidden="true">→</li>
+            <li class="cycle-step">
+              <span class="step-num">4</span>
+              <div class="step-icon" aria-hidden="true">🌊</div>
+              <strong>Tích Trữ</strong>
+              <span class="step-sub">Về sông, hồ, đại dương</span>
+            </li>
+          </ol>
+          <p class="cycle-desc">↻ Sau bước 4, nước lại tiếp tục bay hơi dưới ánh nắng Mặt Trời để bắt đầu chu trình mới.</p>
         </div>
       </div>
 
@@ -232,47 +292,63 @@
     </section>
 
     <!-- ===== SEARCH PAGE ===== -->
-    <section class="page" id="page-search">
+    <section class="page" id="page-search" aria-labelledby="search-heading">
 
       <div class="search-hero">
-        <h1>🔍 Tìm Kiếm Thời Tiết</h1>
-        <p>Nhập tên thành phố để xem thời tiết nào! 🌍</p>
-        <div class="search-bar-wrap">
-          <input type="text" id="city-input" class="city-input" placeholder="Ví dụ: Hà Nội, Sài Gòn, Đà Nẵng..." />
-          <button class="btn-search" id="btn-search">🔍 Tìm</button>
-        </div>
-        <div class="quick-cities">
-          <span class="city-chip" data-city="Hanoi">🏙️ Hà Nội</span>
-          <span class="city-chip" data-city="Ho Chi Minh City">🌆 Sài Gòn</span>
-          <span class="city-chip" data-city="Da Nang">🏖️ Đà Nẵng</span>
-          <span class="city-chip" data-city="Hue">🌸 Huế</span>
-          <span class="city-chip" data-city="Can Tho">🌴 Cần Thơ</span>
-          <span class="city-chip" data-city="Tokyo">🗼 Tokyo</span>
-          <span class="city-chip" data-city="London">🎡 London</span>
-          <span class="city-chip" data-city="Paris">🗼 Paris</span>
+        <h1 id="search-heading">🔍 Tìm Kiếm Thời Tiết</h1>
+        <p>Nhập tên thành phố ở Việt Nam hoặc trên thế giới để xem số liệu mới nhất.</p>
+        <form class="search-bar-wrap" id="search-form" role="search" onsubmit="return false">
+          <input
+            type="search"
+            id="city-input"
+            class="city-input"
+            placeholder="Ví dụ: Hà Nội, Sài Gòn, Đà Nẵng, Tokyo..."
+            aria-label="Tên thành phố"
+            autocomplete="off"
+          />
+          <button class="btn-search" id="btn-search" type="submit">🔍 Tìm</button>
+        </form>
+        <div class="quick-cities" aria-label="Thành phố gợi ý">
+          <button type="button" class="city-chip" data-city="Hà Nội">Hà Nội</button>
+          <button type="button" class="city-chip" data-city="Sài Gòn">TP. Hồ Chí Minh</button>
+          <button type="button" class="city-chip" data-city="Đà Nẵng">Đà Nẵng</button>
+          <button type="button" class="city-chip" data-city="Huế">Huế</button>
+          <button type="button" class="city-chip" data-city="Cần Thơ">Cần Thơ</button>
+          <button type="button" class="city-chip" data-city="Đà Lạt">Đà Lạt</button>
+          <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+          <button type="button" class="city-chip" data-city="London">London</button>
+          <button type="button" class="city-chip" data-city="Paris">Paris</button>
         </div>
       </div>
 
       <!-- Search Result -->
       <div class="section-container" id="search-result-section" style="display:none">
         <div class="result-card" id="search-result-card"></div>
-        <div class="result-hourly">
-          <h3>🕐 Dự Báo Từng Giờ</h3>
-          <div class="hourly-scroll" id="hourly-scroll"></div>
-        </div>
-        <div class="result-forecast">
-          <h3>📅 Dự Báo 5 Ngày</h3>
-          <div class="forecast-row" id="search-forecast"></div>
-        </div>
-        <div class="result-details">
-          <h3>📊 Chi Tiết Thời Tiết</h3>
-          <div class="details-grid" id="details-grid"></div>
+
+        <div id="search-sub-sections">
+          <div class="result-block">
+            <div class="section-head">
+              <h3>🕐 Dự Báo Từng Giờ (24 giờ tới)</h3>
+              <span class="tz-badge" id="search-tz-badge"></span>
+            </div>
+            <div class="hourly-scroll" id="hourly-scroll"></div>
+          </div>
+
+          <div class="result-block">
+            <h3>📅 Dự Báo 5 Ngày</h3>
+            <div class="forecast-row" id="search-forecast"></div>
+          </div>
+
+          <div class="result-block">
+            <h3>📊 Chi Tiết Khí Tượng</h3>
+            <div class="details-grid" id="details-grid"></div>
+          </div>
         </div>
       </div>
 
-      <div id="search-error" class="search-error" style="display:none">
-        <div class="error-emoji">😵</div>
-        <p>Ôi không tìm thấy thành phố này! Thử lại nhé 🙏</p>
+      <div id="search-error" class="search-error" style="display:none" role="alert">
+        <div class="error-emoji" aria-hidden="true">🔎</div>
+        <p id="search-error-msg">Không tìm thấy thành phố này. Hãy kiểm tra lại tên và thử lại!</p>
       </div>
 
     </section>
@@ -280,36 +356,34 @@
   </main>
 
   <!-- ===== MODAL ===== -->
-  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-box" id="modal-box" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Đóng">✕</button>
       <div class="modal-content" id="modal-content"></div>
     </div>
   </div>
 
-  <!-- FLOATING PARTICLES -->
-  <div class="particles" id="particles"></div>
-
-  <!-- BOTTOM NAV (mobile only) -->
-  <nav class="bottom-nav" id="bottom-nav">
-    <a href="#" class="bottom-nav-item active" data-page="home">
-      <span class="bottom-nav-icon">🏠</span>
+  <!-- BOTTOM NAV (mobile & tablet <=768px) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng di động">
+    <a href="#home" class="bottom-nav-item active" data-page="home">
+      <span class="bottom-nav-icon" aria-hidden="true">🏠</span>
       <span class="bottom-nav-label">Trang Chủ</span>
     </a>
-    <a href="#" class="bottom-nav-item" data-page="learn">
-      <span class="bottom-nav-icon">📚</span>
-      <span class="bottom-nav-label">Học Tập</span>
+    <a href="#learn" class="bottom-nav-item" data-page="learn">
+      <span class="bottom-nav-icon" aria-hidden="true">📚</span>
+      <span class="bottom-nav-label">Học Thời Tiết</span>
     </a>
-    <a href="#" class="bottom-nav-item" data-page="search">
-      <span class="bottom-nav-icon">🔍</span>
+    <a href="#search" class="bottom-nav-item" data-page="search">
+      <span class="bottom-nav-icon" aria-hidden="true">🔍</span>
       <span class="bottom-nav-label">Tìm Kiếm</span>
     </a>
   </nav>
 
   <footer class="footer">
-    <p>☀️ <strong>Yibohuy</strong> — Trang web thời tiết dành cho các bạn nhỏ 🌈</p>
+    <p><strong>Yibohuy</strong> — Dự báo thời tiết từ dữ liệu <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (tổng hợp ECMWF, GFS, JMA, DWD/ICON)</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="./script.js" defer></script>
+  <script src="./pwa.js" defer></script>
 </body>
 </html>

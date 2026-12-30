@@ -1,11 +1,11 @@
 {
   "name": "Yibohuy - Dự Báo Thời Tiết",
   "short_name": "Yibohuy",
-  "description": "Trang web thời tiết dành cho các bạn nhỏ",
+  "description": "Dự báo thời tiết theo thời gian đo thực tế và kiến thức khí tượng trực quan.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#EEF9FF",
-  "theme_color": "#FFD93D",
+  "background_color": "#EEF6FF",
+  "theme_color": "#3B82F6",
   "orientation": "any",
   "scope": "./",
   "lang": "vi",
@@ -36,6 +36,12 @@
       "short_name": "Tìm kiếm",
       "url": "./index.html?page=search",
       "description": "Tìm thời tiết thành phố bất kỳ"
+    },
+    {
+      "name": "Học thời tiết",
+      "short_name": "Học",
+      "url": "./index.html?page=learn",
+      "description": "Khám phá kiến thức khí tượng và trò chơi trắc nghiệm"
     }
   ]
 }
