@@ -1,9 +1,9 @@
 /* ===================================================
-   YIBOHUY — Service Worker (v3)
+   YIBOHUY — Service Worker (v4)
    Cache-first for local static assets; network-only for live weather APIs
    =================================================== */
 
-const CACHE_NAME = 'yibohuy-v3';
+const CACHE_NAME = 'yibohuy-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',

@@ -1,11 +1,11 @@
 {
   "name": "Yibohuy - Dự Báo Thời Tiết",
   "short_name": "Yibohuy",
-  "description": "Dự báo thời tiết theo thời gian đo thực tế và kiến thức khí tượng trực quan.",
+  "description": "Dự báo thời tiết sinh động cho 34 tỉnh thành Việt Nam & thế giới theo thời gian đo thực tế, kèm 16 bài học khí tượng.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#EEF6FF",
-  "theme_color": "#3B82F6",
+  "background_color": "#F4F9FF",
+  "theme_color": "#38BDF8",
   "orientation": "any",
   "scope": "./",
   "lang": "vi",
@@ -32,16 +32,16 @@
   "categories": ["weather", "education"],
   "shortcuts": [
     {
-      "name": "Tìm kiếm thời tiết",
+      "name": "34 tỉnh thành Việt Nam",
       "short_name": "Tìm kiếm",
       "url": "./index.html?page=search",
-      "description": "Tìm thời tiết thành phố bất kỳ"
+      "description": "Tra cứu thời tiết 34 tỉnh thành Việt Nam và thế giới"
     },
     {
       "name": "Học thời tiết",
-      "short_name": "Học",
+      "short_name": "Học tập",
       "url": "./index.html?page=learn",
-      "description": "Khám phá kiến thức khí tượng và trò chơi trắc nghiệm"
+      "description": "16 bài học khí tượng, 4 dụng cụ đo và 16 câu hỏi trắc nghiệm"
     }
   ]
 }
